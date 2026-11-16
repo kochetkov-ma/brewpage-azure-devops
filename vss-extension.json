@@ -1,0 +1,70 @@
+{
+  "manifestVersion": 1,
+  "id": "publish-to-brewpage",
+  "publisher": "brewpage",
+  "version": "1.0.0",
+  "name": "Publish to BrewPage",
+  "description": "Pipeline task: publish an HTML report, Markdown page or file to BrewPage and get its live HTTPS link as an output variable.",
+  "public": true,
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "categories": ["Azure Pipelines"],
+  "tags": ["publish", "html", "markdown", "report", "hosting", "brewpage", "static", "preview"],
+  "icons": {
+    "default": "images/icon.png"
+  },
+  "content": {
+    "details": {
+      "path": "overview.md"
+    },
+    "license": {
+      "path": "LICENSE"
+    }
+  },
+  "links": {
+    "home": {
+      "uri": "https://brewpage.app"
+    },
+    "getstarted": {
+      "uri": "https://github.com/kochetkov-ma/brewpage-azure-devops#readme"
+    },
+    "support": {
+      "uri": "https://github.com/kochetkov-ma/brewpage-azure-devops/issues"
+    },
+    "issues": {
+      "uri": "https://github.com/kochetkov-ma/brewpage-azure-devops/issues"
+    },
+    "privacypolicy": {
+      "uri": "https://brewpage.app/privacy"
+    },
+    "license": {
+      "uri": "https://github.com/kochetkov-ma/brewpage-azure-devops/blob/main/LICENSE"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "uri": "https://github.com/kochetkov-ma/brewpage-azure-devops"
+  },
+  "files": [
+    {
+      "path": "PublishToBrewPage"
+    },
+    {
+      "path": "images",
+      "addressable": true
+    }
+  ],
+  "contributions": [
+    {
+      "id": "publish-to-brewpage-task",
+      "type": "ms.vss-distributed-task.task",
+      "targets": ["ms.vss-distributed-task.tasks"],
+      "properties": {
+        "name": "PublishToBrewPage"
+      }
+    }
+  ]
+}

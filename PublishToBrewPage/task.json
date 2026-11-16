@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
+  "id": "fa4fbb48-2011-4238-81e2-28d9171a6208",
+  "name": "PublishToBrewPage",
+  "friendlyName": "Publish to BrewPage",
+  "description": "Publish an HTML report, Markdown page or file to BrewPage and get its live HTTPS link as an output variable.",
+  "helpUrl": "https://github.com/kochetkov-ma/brewpage-azure-devops#readme",
+  "helpMarkDown": "Publishes one file to [BrewPage](https://brewpage.app). Outputs `link` and the secret `manageUrl`. [More information](https://github.com/kochetkov-ma/brewpage-azure-devops#readme)",
+  "category": "Deploy",
+  "author": "BrewPage",
+  "version": {
+    "Major": 1,
+    "Minor": 0,
+    "Patch": 0
+  },
+  "instanceNameFormat": "Publish $(path) to BrewPage",
+  "inputs": [
+    {
+      "name": "path",
+      "type": "filePath",
+      "label": "File",
+      "required": true,
+      "helpMarkDown": "File to publish, relative to the default working directory: an HTML or Markdown page, or any other file (image, PDF, archive). Up to 5 MiB."
+    },
+    {
+      "name": "format",
+      "type": "pickList",
+      "label": "Format",
+      "defaultValue": "auto",
+      "required": false,
+      "options": {
+        "auto": "Auto (by file extension)",
+        "html": "HTML page",
+        "markdown": "Markdown page",
+        "file": "File"
+      },
+      "helpMarkDown": "auto: .html/.htm become an HTML page, .md/.markdown a rendered Markdown page, anything else a file."
+    },
+    {
+      "name": "visibility",
+      "type": "pickList",
+      "label": "Visibility",
+      "defaultValue": "private",
+      "required": false,
+      "options": {
+        "private": "Private (unlisted, anyone with the link can open it)",
+        "public": "Public (listed in the gallery and sitemap, indexed by search)"
+      },
+      "helpMarkDown": "public: listed in the public gallery and sitemap, so search engines index it. Anyone can find and read a public page: never publish secrets or personal data there."
+    },
+    {
+      "name": "ttl",
+      "type": "string",
+      "label": "Keep for (days)",
+      "defaultValue": "",
+      "required": false,
+      "helpMarkDown": "How many days the publication stays (whole days). Empty uses the BrewPage default. Up to 30 days without an account."
+    }
+  ],
+  "outputVariables": [
+    {
+      "name": "link",
+      "description": "Live HTTPS link of the publication, exactly as BrewPage returned it."
+    },
+    {
+      "name": "manageUrl",
+      "description": "Secret management link: anyone who has it can edit or delete the publication."
+    }
+  ],
+  "restrictions": {
+    "commands": {
+      "mode": "restricted"
+    },
+    "settableVariables": {
+      "allowed": ["link", "manageUrl"]
+    }
+  },
+  "execution": {
+    "Node20_1": {
+      "target": "index.js",
+      "argumentFormat": ""
+    },
+    "Node24": {
+      "target": "index.js",
+      "argumentFormat": ""
+    }
+  }
+}

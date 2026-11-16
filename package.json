@@ -1,0 +1,19 @@
+{
+  "name": "brewpage-azure-devops",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Azure Pipelines task: publish a file to BrewPage and get its live link.",
+  "license": "MIT",
+  "homepage": "https://brewpage.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kochetkov-ma/brewpage-azure-devops.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/publish.test.js",
+    "package": "npx --yes tfx-cli@0.24.2 extension create --manifest-globs vss-extension.json --output-path dist/"
+  }
+}
